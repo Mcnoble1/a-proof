@@ -51,10 +51,7 @@ h2 em{color:var(--gold)}
 p{margin:0}
 .muted{color:var(--dim)}
 .small{font-size:15px}
-.name{font-family:var(--display);font-style:italic;font-size:1.35em;color:var(--milk);background:none;border:0;padding:0 2px;border-bottom:1px dashed var(--gold);cursor:pointer;transition:color .2s}
-.name:hover{color:var(--gold)}
-.name.flip{animation:flip .45s ease}
-@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.name{font-family:var(--display);font-style:italic;font-size:1.35em;color:var(--milk);text-transform:none;letter-spacing:0;padding:0 2px}
 .aside{font-family:var(--hand);font-size:22px;color:var(--rose);transform:rotate(-2deg);line-height:1.2}
 .timeline{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;text-align:left;max-width:30rem;width:100%}
 .timeline li{display:grid;grid-template-columns:4.2rem 1fr;gap:12px;align-items:baseline;opacity:0;transform:translateX(-6px);transition:opacity .6s ease,transform .6s ease}
@@ -157,9 +154,8 @@ button{font:inherit;cursor:pointer}
 
   <div class="scenes">
     <section class="scene" id="s-intro" data-mode="field">
-      <p class="eyebrow">For <button class="name" id="nameBtn">Favour-Joy</button> in Göttingen</p>
+      <p class="eyebrow">For <span class="name">Inioluwa</span> in Göttingen</p>
       <h1>24<span class="sep">·</span>XII</h1>
-      <p class="aside" id="nameAside">(tap the name. both are correct.)</p>
       <p class="copy muted">A short proof in four lemmas. Touch the stars as you go. They move.</p>
       <button class="btn" data-next>Begin the proof</button>
     </section>
@@ -229,7 +225,6 @@ button{font:inherit;cursor:pointer}
       <div class="note">
         <p class="thm"><b>Theorem.</b> Favour-Joy's next year is going to be a good one.</p>
         <p class="thm muted"><b>Proof.</b> By Lemma 1 you're in the right city. By Lemma 2 you were born on the right day. By Lemma 3 you're as sharp as ever. By Lemma 4 the galaxy is, etymologically, made of milk. Nothing else needs showing.<button class="qed" id="qed" aria-label="Q.E.D. (tap for confetti)"></button></p>
-        <p class="ref"><b>Referee's report</b>Accept without revisions. The author is clearly brilliant. — Reviewer 2 (for once)</p>
         <div class="letter">
           <p id="letter"></p>
           <p class="sign" id="sign"></p>
@@ -366,11 +361,6 @@ function melody(){const a=ac();if(!a)return;const F={G4:392,A4:440,B4:493.9,C5:5
   const tune=[["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",3]];
   let t=a.currentTime+.15;const b=.4;tune.forEach(([n,d])=>{note(F[n],t,d*b);t+=d*b})}
 
-/* ---------- flair: the two names ---------- */
-let nameIdx=0,nameTaps=0;
-const asides=["(tap the name. both are correct.)","(still correct.)","(she contains multitudes.)","(a name for each hemisphere.)","(okay, you can stop now.)","(fine. keep going.)"];
-$("nameBtn").onclick=()=>{ac();nameIdx^=1;nameTaps++;const b=$("nameBtn");b.classList.remove("flip");void b.offsetWidth;b.classList.add("flip");
-  setTimeout(()=>b.textContent=NAMES[nameIdx],200);$("nameAside").textContent=asides[Math.min(nameTaps,asides.length-1)];note(nameIdx?659.3:523.3,ac()?AC.currentTime:0,.2,.05)};
 
 /* ---------- flair: the milk glass ---------- */
 let glasses=0;
